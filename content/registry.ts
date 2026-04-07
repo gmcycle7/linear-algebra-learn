@@ -1,32 +1,51 @@
 import { ComponentType } from "react";
 
-import VectorsAndSpaces, {
-  toc as vectorsToc,
-} from "./chapters/vectors-and-spaces";
-import LinearTransformations, {
-  toc as linTransToc,
-} from "./chapters/linear-transformations";
-import Determinants, { toc as detToc } from "./chapters/determinants";
-import Eigenvalues, { toc as eigToc } from "./chapters/eigenvalues";
+import VectorsZh, { toc as vectorsTocZh } from "./chapters/vectors-and-spaces.zh";
+import VectorsEn, { toc as vectorsTocEn } from "./chapters/vectors-and-spaces.en";
+import LinearTransZh, {
+  toc as linTransTocZh,
+} from "./chapters/linear-transformations.zh";
+import LinearTransEn, {
+  toc as linTransTocEn,
+} from "./chapters/linear-transformations.en";
+import DeterminantsZh, { toc as detTocZh } from "./chapters/determinants.zh";
+import DeterminantsEn, { toc as detTocEn } from "./chapters/determinants.en";
+import EigenvaluesZh, { toc as eigTocZh } from "./chapters/eigenvalues.zh";
+import EigenvaluesEn, { toc as eigTocEn } from "./chapters/eigenvalues.en";
+
+import type { Lang } from "@/lib/i18n";
 
 export type ChapterModule = {
   Component: ComponentType;
   toc: { id: string; label: string }[];
 };
 
+export type LocalizedChapter = Record<Lang, ChapterModule>;
+
 /**
- * Map of slug → chapter module. Adding a new chapter is purely additive:
+ * slug → { zh, en } map.
  *
- *   1. write content/chapters/<slug>.tsx (default-export a component, named-export `toc`)
- *   2. add an entry here
- *   3. add metadata to content/chapters.ts
+ * Adding a new chapter:
+ *   1. Write content/chapters/<slug>.zh.tsx and <slug>.en.tsx
+ *      (default-export Component, named-export `toc`).
+ *   2. Add an entry here.
+ *   3. Add metadata in content/chapters.ts with available: true.
  */
-export const chapterRegistry: Record<string, ChapterModule> = {
-  "vectors-and-spaces": { Component: VectorsAndSpaces, toc: vectorsToc },
-  "linear-transformations": {
-    Component: LinearTransformations,
-    toc: linTransToc,
+export const chapterRegistry: Record<string, LocalizedChapter> = {
+  "vectors-and-spaces": {
+    zh: { Component: VectorsZh, toc: vectorsTocZh },
+    en: { Component: VectorsEn, toc: vectorsTocEn },
   },
-  determinants: { Component: Determinants, toc: detToc },
-  eigenvalues: { Component: Eigenvalues, toc: eigToc },
+  "linear-transformations": {
+    zh: { Component: LinearTransZh, toc: linTransTocZh },
+    en: { Component: LinearTransEn, toc: linTransTocEn },
+  },
+  determinants: {
+    zh: { Component: DeterminantsZh, toc: detTocZh },
+    en: { Component: DeterminantsEn, toc: detTocEn },
+  },
+  eigenvalues: {
+    zh: { Component: EigenvaluesZh, toc: eigTocZh },
+    en: { Component: EigenvaluesEn, toc: eigTocEn },
+  },
 };

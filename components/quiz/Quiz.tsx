@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { Lang, strings } from "@/lib/i18n";
 
 /**
- * A simple multiple-choice quiz block.
+ * Multiple-choice quiz with local state and immediate answer checking.
  *
- * Each question is rendered with selectable options. Once the user submits,
- * we lock the answers, color-code right/wrong, and reveal the explanation.
- * Replay button resets state. All state is local — no server round-trip.
+ * The text labels (title, "check", "retry", "correct/incorrect") are
+ * pulled from `strings[lang]`, so the same component is bilingual via
+ * a single `lang` prop.
  */
 
 export type QuizOption = {
@@ -25,11 +26,12 @@ export type QuizQuestion = {
 };
 
 type QuizProps = {
-  title?: string;
+  lang: Lang;
   questions: QuizQuestion[];
 };
 
-export function Quiz({ title = "Check your understanding", questions }: QuizProps) {
+export function Quiz({ lang, questions }: QuizProps) {
+  const t = strings[lang].quiz;
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -45,11 +47,11 @@ export function Quiz({ title = "Check your understanding", questions }: QuizProp
   }
 
   return (
-    <section className="my-10 rounded-2xl border border-border bg-bg-elev p-6 shadow-sm">
+    <section className="my-10 rounded-md border border-border bg-bg-elev p-6">
       <header className="mb-5 flex items-baseline justify-between gap-3">
-        <h3 className="text-xl font-bold text-fg">{title}</h3>
+        <h3 className="text-[1.1rem] font-semibold text-fg">{t.title}</h3>
         {submitted && (
-          <span className="rounded-md bg-accent/15 px-2.5 py-1 text-sm font-semibold text-accent">
+          <span className="text-sm font-mono text-fg-muted">
             {score} / {questions.length}
           </span>
         )}
@@ -62,14 +64,17 @@ export function Quiz({ title = "Check your understanding", questions }: QuizProp
           return (
             <li key={q.id}>
               <p className="font-medium text-fg">
-                <span className="mr-2 text-fg-muted">Q{qi + 1}.</span>
+                <span className="mr-2 text-fg-muted">
+                  {t.questionPrefix}
+                  {qi + 1}.
+                </span>
                 {q.prompt}
               </p>
               <ul className="mt-3 space-y-2">
                 {q.options.map((opt) => {
                   const selected = chosen === opt.id;
                   let stateClass =
-                    "border-border bg-bg-soft hover:border-accent/60 hover:bg-accent/5";
+                    "border-border bg-bg-soft hover:border-accent/60";
                   if (submitted) {
                     if (opt.id === q.correctId) {
                       stateClass = "border-ok bg-ok/10 text-fg";
@@ -90,7 +95,7 @@ export function Quiz({ title = "Check your understanding", questions }: QuizProp
                           setAnswers((cur) => ({ ...cur, [q.id]: opt.id }))
                         }
                         className={cn(
-                          "block w-full rounded-md border px-3 py-2 text-left text-sm transition-colors disabled:cursor-default",
+                          "block w-full rounded border px-3 py-2 text-left text-sm transition-colors disabled:cursor-default",
                           stateClass,
                         )}
                       >
@@ -106,14 +111,14 @@ export function Quiz({ title = "Check your understanding", questions }: QuizProp
               {submitted && (
                 <div
                   className={cn(
-                    "mt-3 rounded-md border-l-4 px-3 py-2 text-sm",
+                    "mt-3 border-l-2 px-3 py-2 text-sm",
                     isCorrect
-                      ? "border-l-ok bg-ok/5 text-fg"
-                      : "border-l-danger bg-danger/5 text-fg",
+                      ? "border-l-ok text-fg"
+                      : "border-l-danger text-fg",
                   )}
                 >
                   <span className="font-semibold">
-                    {isCorrect ? "Correct." : "Not quite."}
+                    {isCorrect ? t.correct : t.incorrect}
                   </span>{" "}
                   {q.explanation}
                 </div>
@@ -130,25 +135,23 @@ export function Quiz({ title = "Check your understanding", questions }: QuizProp
             onClick={() => setSubmitted(true)}
             disabled={!allAnswered}
             className={cn(
-              "rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90",
+              "rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent/90",
               "disabled:cursor-not-allowed disabled:opacity-50",
             )}
           >
-            Check answers
+            {t.check}
           </button>
         ) : (
           <button
             type="button"
             onClick={reset}
-            className="rounded-md border border-border bg-bg-elev px-4 py-2 text-sm font-medium text-fg hover:bg-bg-soft"
+            className="rounded border border-border bg-bg-elev px-4 py-2 text-sm font-medium text-fg hover:bg-bg-soft"
           >
-            Try again
+            {t.retry}
           </button>
         )}
         {!allAnswered && !submitted && (
-          <span className="text-xs text-fg-muted">
-            Answer every question to check.
-          </span>
+          <span className="text-xs text-fg-muted">{t.mustAnswer}</span>
         )}
       </div>
     </section>

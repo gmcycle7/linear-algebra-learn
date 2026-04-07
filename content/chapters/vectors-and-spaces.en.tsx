@@ -61,7 +61,7 @@ export default function VectorsAndSpacesChapter() {
         formulas to memorize.
       </p>
 
-      <WhyBox>
+      <WhyBox label="Why this matters">
         Linear algebra is the math of "what's reachable by combining things
         proportionally." Span answers <em>what</em> is reachable. Linear
         independence answers <em>how efficiently</em>.
@@ -103,7 +103,7 @@ export default function VectorsAndSpacesChapter() {
         consequences of those two operations.
       </p>
 
-      <IntuitionBox>
+      <IntuitionBox label="Intuition">
         <p>
           A <strong>linear combination</strong> is a recipe like "go 2 units
           along v₁, then back 0.5 units along v₂." The recipe takes scalars in
@@ -125,7 +125,7 @@ export default function VectorsAndSpacesChapter() {
         every definition here lifts to abstract vector spaces (Chapter 6).
       </p>
 
-      <DefinitionBox title="Vector in ℝⁿ">
+      <DefinitionBox label="Definition" title="Vector in ℝⁿ">
         A vector is an ordered tuple{" "}
         <M>{String.raw`\mathbf{v} = (v_1, v_2, \dots, v_n)`}</M> with each{" "}
         <M>{String.raw`v_i \in \mathbb{R}`}</M>. Geometrically we identify it
@@ -147,7 +147,7 @@ export default function VectorsAndSpacesChapter() {
         Linear combinations
       </SectionHeading>
 
-      <DefinitionBox title="Linear combination">
+      <DefinitionBox label="Definition" title="Linear combination">
         Given vectors{" "}
         <M>{String.raw`\mathbf{v}_1, \dots, \mathbf{v}_k \in \mathbb{R}^n`}</M>
         , a <strong>linear combination</strong> is any vector of the form
@@ -164,7 +164,7 @@ export default function VectorsAndSpacesChapter() {
 
       <VectorPlayground />
 
-      <ExampleBox title="A linear combination by hand">
+      <ExampleBox label="Example" title="A linear combination by hand">
         Let{" "}
         <M>{String.raw`\mathbf{v}_1 = (2,1)`}</M> and{" "}
         <M>{String.raw`\mathbf{v}_2 = (-1, 3)`}</M>. The linear combination with
@@ -180,14 +180,14 @@ export default function VectorsAndSpacesChapter() {
         Span — the set of every reachable point
       </SectionHeading>
 
-      <DefinitionBox title="Span">
+      <DefinitionBox label="Definition" title="Span">
         The <strong>span</strong> of vectors{" "}
         <M>{String.raw`\mathbf{v}_1, \dots, \mathbf{v}_k`}</M> is the set of all
         linear combinations:
         <MB>{String.raw`\operatorname{span}(\mathbf{v}_1, \dots, \mathbf{v}_k) = \left\{\, c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k \,\Big|\, c_i \in \mathbb{R}\right\}.`}</MB>
       </DefinitionBox>
 
-      <IntuitionBox>
+      <IntuitionBox label="Intuition">
         Span is <em>not</em> a number, not an equation, not a vector. It's a{" "}
         <strong>set of points</strong> — geometrically a line, a plane, or
         higher-dimensional flat through the origin.
@@ -226,7 +226,7 @@ export default function VectorsAndSpacesChapter() {
         Linear independence — no redundancy
       </SectionHeading>
 
-      <DefinitionBox title="Linear independence">
+      <DefinitionBox label="Definition" title="Linear independence">
         Vectors <M>{String.raw`\mathbf{v}_1, \dots, \mathbf{v}_k`}</M> are{" "}
         <strong>linearly independent</strong> iff the only solution to
         <MB>{String.raw`c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k = \mathbf{0}`}</MB>
@@ -234,7 +234,7 @@ export default function VectorsAndSpacesChapter() {
         are <strong>linearly dependent</strong>.
       </DefinitionBox>
 
-      <IntuitionBox title="Why this is the right definition">
+      <IntuitionBox label="Intuition" title="Why this is the right definition">
         A non-trivial relation{" "}
         <M>{String.raw`c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k = \mathbf{0}`}</M>{" "}
         with some <M>c_i \ne 0</M> can be rearranged to
@@ -250,7 +250,7 @@ export default function VectorsAndSpacesChapter() {
         between these without thinking):
       </p>
 
-      <TheoremBox title="Equivalent forms of independence">
+      <TheoremBox label="Theorem" title="Equivalent forms of independence">
         <p>For vectors <M>{String.raw`\mathbf{v}_1, \dots, \mathbf{v}_k`}</M> in <M>{String.raw`\mathbb{R}^n`}</M>, the following are equivalent:</p>
         <ol className="ml-6 list-decimal">
           <li>They are linearly independent.</li>
@@ -264,7 +264,7 @@ export default function VectorsAndSpacesChapter() {
         </ol>
       </TheoremBox>
 
-      <ProofBox title="Sketch of (1) ⇔ (3)">
+      <ProofBox label="Proof" title="Sketch of (1) ⇔ (3)">
         <p>
           Suppose two coefficient sets give the same vector:
           <MB>{String.raw`\sum c_i \mathbf{v}_i = \sum c'_i \mathbf{v}_i.`}</MB>
@@ -282,7 +282,7 @@ export default function VectorsAndSpacesChapter() {
         Basis and dimension
       </SectionHeading>
 
-      <DefinitionBox title="Basis">
+      <DefinitionBox label="Definition" title="Basis">
         A <strong>basis</strong> of a vector space <M>V</M> is a set of vectors
         that is
         <ol className="ml-6 list-decimal">
@@ -293,7 +293,7 @@ export default function VectorsAndSpacesChapter() {
         also a <strong>maximal linearly independent set</strong>.
       </DefinitionBox>
 
-      <IntuitionBox title="Why these two halves go together">
+      <IntuitionBox label="Intuition" title="Why these two halves go together">
         <p>
           "Spans" means: every vector in <M>V</M> can be written as some
           combination — <em>nothing is missing</em>.
@@ -308,7 +308,7 @@ export default function VectorsAndSpacesChapter() {
         </p>
       </IntuitionBox>
 
-      <TheoremBox title="The dimension theorem">
+      <TheoremBox label="Theorem" title="The dimension theorem">
         <p>
           Every basis of a finite-dimensional vector space <M>V</M> has the
           same number of elements. That number is the{" "}
@@ -323,7 +323,7 @@ export default function VectorsAndSpacesChapter() {
         abstract spaces in Chapter 6.
       </p>
 
-      <ExampleBox title="The standard basis of ℝ³">
+      <ExampleBox label="Example" title="The standard basis of ℝ³">
         The vectors{" "}
         <M>{String.raw`\mathbf{e}_1 = (1,0,0)`}</M>,{" "}
         <M>{String.raw`\mathbf{e}_2 = (0,1,0)`}</M>,{" "}
@@ -334,7 +334,7 @@ export default function VectorsAndSpacesChapter() {
         <M>(x,y,z)</M>. So <M>{String.raw`\dim \mathbb{R}^3 = 3`}</M>.
       </ExampleBox>
 
-      <ExampleBox title="A non-standard basis of ℝ²">
+      <ExampleBox label="Example" title="A non-standard basis of ℝ²">
         The vectors{" "}
         <M>{String.raw`\mathbf{b}_1 = (1,1)`}</M> and{" "}
         <M>{String.raw`\mathbf{b}_2 = (1,-1)`}</M> are linearly independent
@@ -351,7 +351,7 @@ export default function VectorsAndSpacesChapter() {
         Key theorems you'll keep using
       </SectionHeading>
 
-      <TheoremBox title="Spanning shrinks; independent extends">
+      <TheoremBox label="Theorem" title="Spanning shrinks; independent extends">
         <p>
           In an <M>n</M>-dimensional space:
         </p>
@@ -368,7 +368,7 @@ export default function VectorsAndSpacesChapter() {
         </ul>
       </TheoremBox>
 
-      <TheoremBox title="Replacement (Steinitz)">
+      <TheoremBox label="Theorem" title="Replacement (Steinitz)">
         <p>
           If <M>{String.raw`\{\mathbf{u}_1, \dots, \mathbf{u}_m\}`}</M> is
           linearly independent and{" "}
@@ -391,7 +391,7 @@ export default function VectorsAndSpacesChapter() {
         Common mistakes
       </SectionHeading>
 
-      <WarningBox title="Treating span like an equation">
+      <WarningBox label="Common mistake" title="Treating span like an equation">
         <p>
           "<em>What's the span?</em>" is a question whose answer is a{" "}
           <strong>set</strong> — usually a line through the origin, a plane
@@ -401,7 +401,7 @@ export default function VectorsAndSpacesChapter() {
         </p>
       </WarningBox>
 
-      <WarningBox title="Confusing 'spans ℝⁿ' with 'is a basis'">
+      <WarningBox label="Common mistake" title="Confusing 'spans ℝⁿ' with 'is a basis'">
         <p>
           A set can span <M>{String.raw`\mathbb{R}^n`}</M> while still being
           linearly dependent. Example: <M>(1,0)</M>, <M>(0,1)</M>, <M>(1,1)</M>{" "}
@@ -410,7 +410,7 @@ export default function VectorsAndSpacesChapter() {
         </p>
       </WarningBox>
 
-      <WarningBox title="Forgetting that the zero vector is always dependent">
+      <WarningBox label="Common mistake" title="Forgetting that the zero vector is always dependent">
         <p>
           Any set containing <M>{String.raw`\mathbf{0}`}</M> is automatically linearly
           dependent: the relation{" "}
@@ -424,7 +424,7 @@ export default function VectorsAndSpacesChapter() {
         Quick recap
       </SectionHeading>
 
-      <RecapBox>
+      <RecapBox label="Recap">
         <ul className="ml-5 list-disc">
           <li>
             <strong>Linear combination</strong> = a recipe of stretches and
@@ -489,7 +489,7 @@ export default function VectorsAndSpacesChapter() {
         Quiz
       </SectionHeading>
 
-      <Quiz
+      <Quiz lang="en"
         questions={[
           {
             id: "q1",
@@ -592,7 +592,7 @@ export default function VectorsAndSpacesChapter() {
         ]}
       />
 
-      <KeyTakeaways
+      <KeyTakeaways title="You should now actually understand…"
         items={[
           <>
             <strong>What span really is:</strong> a geometric subset of space

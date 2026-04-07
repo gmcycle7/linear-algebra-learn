@@ -44,7 +44,7 @@ export default function DeterminantsChapter() {
         formula.
       </p>
 
-      <WhyBox>
+      <WhyBox label="Why this matters">
         <strong>The determinant is a single number that tells you how much
         a linear map stretches volumes — and whether it flips orientation.</strong>{" "}
         Every algebraic property you'll ever prove about determinants is a
@@ -81,7 +81,7 @@ export default function DeterminantsChapter() {
         Answer: <M>{String.raw`|\det A|`}</M>.
       </p>
 
-      <IntuitionBox title="The full geometric meaning">
+      <IntuitionBox label="Intuition" title="The full geometric meaning">
         <ul className="ml-5 list-disc">
           <li>
             <strong>Magnitude</strong> of <M>\det A</M> = the factor by which
@@ -110,7 +110,7 @@ export default function DeterminantsChapter() {
         different situations. They all give the same number.
       </p>
 
-      <DefinitionBox title="Definition 1 — geometric (the meaning)">
+      <DefinitionBox label="Definition" title="Definition 1 — geometric (the meaning)">
         For a linear map{" "}
         <M>{String.raw`A : \mathbb{R}^n \to \mathbb{R}^n`}</M>, the
         determinant <M>\det A</M> is the unique real number such that for
@@ -120,7 +120,7 @@ export default function DeterminantsChapter() {
         orientation.
       </DefinitionBox>
 
-      <DefinitionBox title="Definition 2 — axiomatic (Leibniz / Weyl)">
+      <DefinitionBox label="Definition" title="Definition 2 — axiomatic (Leibniz / Weyl)">
         <M>\det</M> is the unique function on <M>n \times n</M> matrices that is
         <ol className="ml-6 list-decimal">
           <li>
@@ -137,7 +137,7 @@ export default function DeterminantsChapter() {
         </ol>
       </DefinitionBox>
 
-      <DefinitionBox title="Definition 3 — explicit formula (Leibniz)">
+      <DefinitionBox label="Definition" title="Definition 3 — explicit formula (Leibniz)">
         For an <M>n \times n</M> matrix <M>{String.raw`A = (a_{ij})`}</M>:
         <MB>{String.raw`\det A = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_{i=1}^n a_{i,\sigma(i)}.`}</MB>
         For 2×2 this collapses to <M>{String.raw`a_{11}a_{22} - a_{12}a_{21}`}</M>;
@@ -199,7 +199,7 @@ export default function DeterminantsChapter() {
         without ever opening a textbook.
       </p>
 
-      <TheoremBox title="Properties of det">
+      <TheoremBox label="Theorem" title="Properties of det">
         <ol className="ml-6 list-decimal">
           <li>
             <strong>Identity:</strong> <M>\det I = 1</M> — the unit square
@@ -288,7 +288,7 @@ export default function DeterminantsChapter() {
       <MB>{String.raw`\det\begin{pmatrix}a&b\\c&d\end{pmatrix} = ad - bc.`}</MB>
       <MB>{String.raw`\det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix} = a(ei - fh) - b(di - fg) + c(dh - eg).`}</MB>
 
-      <ExampleBox title="Worked computation">
+      <ExampleBox label="Example" title="Worked computation">
         <p>
           Compute{" "}
           <M>{String.raw`\det\begin{pmatrix} 2 & 1 & 3 \\ 0 & 4 & -1 \\ 0 & 0 & 5 \end{pmatrix}`}</M>.
@@ -305,7 +305,7 @@ export default function DeterminantsChapter() {
         det A = 0 ⇔ A is not invertible
       </SectionHeading>
 
-      <TheoremBox title="The invertibility test">
+      <TheoremBox label="Theorem" title="The invertibility test">
         For a square matrix <M>A</M>, the following are equivalent:
         <ol className="ml-6 list-decimal">
           <li><M>A</M> is invertible.</li>
@@ -319,7 +319,7 @@ export default function DeterminantsChapter() {
         </ol>
       </TheoremBox>
 
-      <ProofBox title="Why det A = 0 ⇒ not invertible (geometric)">
+      <ProofBox label="Proof" title="Why det A = 0 ⇒ not invertible (geometric)">
         <p>
           If <M>\det A = 0</M>, then <M>A</M> sends the unit cube to a region
           of zero volume — it's collapsed onto a lower-dimensional flat. Two
@@ -340,7 +340,7 @@ export default function DeterminantsChapter() {
         trivial.
       </p>
 
-      <ProofBox title="The geometric proof">
+      <ProofBox label="Proof" title="The geometric proof">
         <p>
           Take any region <M>S</M>. Apply <M>B</M>; volume becomes{" "}
           <M>{String.raw`|\det B| \cdot \operatorname{vol}(S)`}</M>. Then apply <M>A</M>;
@@ -389,20 +389,20 @@ export default function DeterminantsChapter() {
         Common mistakes
       </SectionHeading>
 
-      <WarningBox title="Thinking det is linear">
+      <WarningBox label="Common mistake" title="Thinking det is linear">
         <M>{String.raw`\det(A + B) \ne \det A + \det B`}</M> in general. The
         determinant is multilinear (linear in <em>each column when the others
         are fixed</em>), but it is most certainly not linear as a function of
         the whole matrix.
       </WarningBox>
 
-      <WarningBox title="Forgetting the sign of swaps">
+      <WarningBox label="Common mistake" title="Forgetting the sign of swaps">
         Computing by row reduction without tracking sign flips is the most
         common arithmetic error in determinant problems. Each swap flips the
         sign — write it down as you go.
       </WarningBox>
 
-      <WarningBox title="Confusing |det A| with det A">
+      <WarningBox label="Common mistake" title="Confusing |det A| with det A">
         <p>
           The <em>area scaling factor</em> is <M>|\det A|</M>. The determinant
           itself can be negative — that information about orientation is lost
@@ -415,7 +415,7 @@ export default function DeterminantsChapter() {
         Quick recap
       </SectionHeading>
 
-      <RecapBox>
+      <RecapBox label="Recap">
         <ul className="ml-5 list-disc">
           <li>
             <strong>Geometric meaning:</strong> <M>\det A</M> is the signed
@@ -445,7 +445,7 @@ export default function DeterminantsChapter() {
         Quiz
       </SectionHeading>
 
-      <Quiz
+      <Quiz lang="en"
         questions={[
           {
             id: "q1",
@@ -533,7 +533,7 @@ export default function DeterminantsChapter() {
         ]}
       />
 
-      <KeyTakeaways
+      <KeyTakeaways title="You should now actually understand…"
         items={[
           <>
             <strong>Determinant = signed volume scaling.</strong> Forget the

@@ -3,11 +3,15 @@ import { cn } from "@/lib/utils";
 type SectionHeadingProps = {
   id: string;
   children: React.ReactNode;
-  /** Visible step number, e.g. "1", "2", "Quiz" */
+  /** Visible step number, e.g. "1", "2". Optional. */
   step?: string;
   className?: string;
 };
 
+/**
+ * Plain numbered section heading. No coloured chip, no background.
+ * The number sits inline before the title in a muted monospace style.
+ */
 export function SectionHeading({
   id,
   step,
@@ -18,16 +22,14 @@ export function SectionHeading({
     <h2
       id={id}
       className={cn(
-        "scroll-mt-20 mt-12 mb-4 flex items-baseline gap-3 text-2xl font-semibold text-fg",
+        "scroll-mt-20 mt-14 mb-3 text-[1.55rem] font-semibold leading-snug text-fg",
         className,
       )}
     >
-      {step ? (
-        <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-md bg-accent/15 px-2 text-sm font-mono font-bold text-accent">
-          {step}
-        </span>
-      ) : null}
-      <span>{children}</span>
+      {step && (
+        <span className="mr-2 font-mono text-[1.05rem] text-fg-muted">{step}.</span>
+      )}
+      {children}
     </h2>
   );
 }

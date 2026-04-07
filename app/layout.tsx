@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
 
 export const metadata: Metadata = {
-  title: "Linear Algebra · Learn",
+  title: "線性代數 · 學",
   description:
-    "An interactive linear-algebra textbook that teaches geometric intuition, formal structure, and graduate-level depth.",
+    "互動式線性代數教材:從幾何直覺一路學到研究所程度。",
 };
 
 // Block flash-of-wrong-theme by setting `dark` class before React hydrates.
@@ -18,9 +16,7 @@ const themeInitScript = `
     var stored = localStorage.getItem('lalearn-theme');
     var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
     var theme = stored || (prefersLight ? 'light' : 'dark');
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
+    if (theme === 'dark') document.documentElement.classList.add('dark');
   } catch (e) {
     document.documentElement.classList.add('dark');
   }
@@ -33,18 +29,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="zh-Hant" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-bg text-fg font-sans antialiased">
-        <ThemeProvider>
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </ThemeProvider>
+      <body className="min-h-screen bg-bg text-fg antialiased">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

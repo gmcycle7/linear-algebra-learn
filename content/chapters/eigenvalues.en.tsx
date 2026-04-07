@@ -45,7 +45,7 @@ export default function EigenvaluesChapter() {
         eigenvalues exist.
       </p>
 
-      <WhyBox>
+      <WhyBox label="Why this matters">
         <strong>Eigenvectors are the directions a linear map doesn't tilt.</strong>{" "}
         Along an eigenvector, A simply scales by the eigenvalue. If you can
         find a basis made of eigenvectors, the map becomes <em>diagonal</em>:
@@ -85,7 +85,7 @@ export default function EigenvaluesChapter() {
         scaling factor along each one is its <strong>eigenvalue</strong>.
       </p>
 
-      <IntuitionBox title="Why this is such a strong constraint">
+      <IntuitionBox label="Intuition" title="Why this is such a strong constraint">
         <p>
           A generic linear map mixes the dimensions of <M>{String.raw`\mathbf{v}`}</M>{" "}
           together: the <em>x</em>-coordinate of{" "}
@@ -104,7 +104,7 @@ export default function EigenvaluesChapter() {
         Formal definition
       </SectionHeading>
 
-      <DefinitionBox title="Eigenvalue and eigenvector">
+      <DefinitionBox label="Definition" title="Eigenvalue and eigenvector">
         Let <M>{String.raw`A : V \to V`}</M> be a linear map on a vector space{" "}
         <M>V</M>. A non-zero vector{" "}
         <M>{String.raw`\mathbf{v} \in V`}</M> is an{" "}
@@ -118,7 +118,7 @@ export default function EigenvaluesChapter() {
         <M>{String.raw`E_\lambda = \ker(A - \lambda I)`}</M>.
       </DefinitionBox>
 
-      <WarningBox title="The non-zero requirement is essential">
+      <WarningBox label="Common mistake" title="The non-zero requirement is essential">
         <p>
           We exclude <M>{String.raw`\mathbf{v} = \mathbf{0}`}</M> from the definition because{" "}
           <M>{String.raw`A\mathbf{0} = \lambda\mathbf{0}`}</M> holds trivially
@@ -127,7 +127,7 @@ export default function EigenvaluesChapter() {
         </p>
       </WarningBox>
 
-      <ExampleBox title="A worked example">
+      <ExampleBox label="Example" title="A worked example">
         <p>
           Take{" "}
           <M>{String.raw`A = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}`}</M>.
@@ -174,7 +174,7 @@ export default function EigenvaluesChapter() {
         its determinant is zero. So:
       </p>
 
-      <DefinitionBox title="Characteristic polynomial">
+      <DefinitionBox label="Definition" title="Characteristic polynomial">
         The <strong>characteristic polynomial</strong> of an <M>n \times n</M>{" "}
         matrix <M>A</M> is
         <MB>{String.raw`p_A(\lambda) \;=\; \det(A - \lambda I).`}</MB>
@@ -188,7 +188,7 @@ export default function EigenvaluesChapter() {
 
       <MB>{String.raw`p_A(\lambda) = (a - \lambda)(d - \lambda) - bc = \lambda^2 - (a+d)\lambda + (ad - bc) = \lambda^2 - \operatorname{tr}(A)\lambda + \det A.`}</MB>
 
-      <IntuitionBox>
+      <IntuitionBox label="Intuition">
         For 2×2 you don't even need to expand the determinant — the
         characteristic polynomial is always{" "}
         <M>{String.raw`\lambda^2 - \operatorname{tr}(A)\lambda + \det A`}</M>.
@@ -196,7 +196,7 @@ export default function EigenvaluesChapter() {
         product. Both facts generalize to <M>n \times n</M>.
       </IntuitionBox>
 
-      <ExampleBox title="Compute eigenvalues by hand">
+      <ExampleBox label="Example" title="Compute eigenvalues by hand">
         <p>
           For{" "}
           <M>{String.raw`A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}`}</M>,
@@ -234,14 +234,14 @@ export default function EigenvaluesChapter() {
 
       <MB>{String.raw`A = PDP^{-1}.`}</MB>
 
-      <DefinitionBox title="Diagonalizable">
+      <DefinitionBox label="Definition" title="Diagonalizable">
         A square matrix <M>A</M> is <strong>diagonalizable</strong> if there
         exists an invertible <M>P</M> and a diagonal <M>D</M> such that{" "}
         <M>{String.raw`A = PDP^{-1}`}</M>. Equivalently:{" "}
         <em>A has a basis of eigenvectors.</em>
       </DefinitionBox>
 
-      <IntuitionBox title="Reading PDP⁻¹">
+      <IntuitionBox label="Intuition" title="Reading PDP⁻¹">
         <p>
           Read <M>{String.raw`PDP^{-1}\mathbf{x}`}</M> right-to-left:
         </p>
@@ -287,7 +287,7 @@ export default function EigenvaluesChapter() {
         difference matters.
       </p>
 
-      <DefinitionBox title="Algebraic and geometric multiplicity">
+      <DefinitionBox label="Definition" title="Algebraic and geometric multiplicity">
         <ul className="ml-5 list-disc">
           <li>
             <strong>Algebraic multiplicity</strong> of <M>\lambda</M> = the
@@ -303,14 +303,14 @@ export default function EigenvaluesChapter() {
         </ul>
       </DefinitionBox>
 
-      <TheoremBox title="The fundamental inequality">
+      <TheoremBox label="Theorem" title="The fundamental inequality">
         For every eigenvalue,
         <MB>{String.raw`1 \;\le\; \text{geom. mult.}(\lambda) \;\le\; \text{alg. mult.}(\lambda).`}</MB>
         A matrix is diagonalizable iff geometric multiplicity equals algebraic
         multiplicity for <em>every</em> eigenvalue (over the appropriate field).
       </TheoremBox>
 
-      <ExampleBox title="A defective matrix">
+      <ExampleBox label="Example" title="A defective matrix">
         <p>
           Consider{" "}
           <M>{String.raw`A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`}</M>.
@@ -332,7 +332,7 @@ export default function EigenvaluesChapter() {
         </p>
       </ExampleBox>
 
-      <IntuitionBox title="Why defective matrices exist">
+      <IntuitionBox label="Intuition" title="Why defective matrices exist">
         <p>
           A repeated eigenvalue forces two of the eigenvector directions to
           collide. If the geometry permits two independent directions for the
@@ -355,7 +355,7 @@ export default function EigenvaluesChapter() {
         applied math.
       </p>
 
-      <TheoremBox title="Spectral theorem (real, finite dim)">
+      <TheoremBox label="Theorem" title="Spectral theorem (real, finite dim)">
         Let <M>A</M> be a real symmetric <M>n \times n</M> matrix
         (<M>{String.raw`A^\top = A`}</M>). Then:
         <ul className="ml-5 list-disc">
@@ -421,13 +421,13 @@ export default function EigenvaluesChapter() {
         Common mistakes
       </SectionHeading>
 
-      <WarningBox title="Calling 0 an eigenvector">
+      <WarningBox label="Common mistake" title="Calling 0 an eigenvector">
         Eigenvectors are non-zero by definition. Eigen<em>values</em> can be
         zero — and a zero eigenvalue is exactly the statement that A has a
         non-trivial kernel.
       </WarningBox>
 
-      <WarningBox title="Confusing 'has no real eigenvalues' with 'has no eigenvectors'">
+      <WarningBox label="Common mistake" title="Confusing 'has no real eigenvalues' with 'has no eigenvectors'">
         A real rotation matrix (other than ±I) has no <em>real</em>{" "}
         eigenvalues, but over <M>{String.raw`\mathbb{C}`}</M> it does — they're
         complex conjugates on the unit circle, and the corresponding complex
@@ -435,7 +435,7 @@ export default function EigenvaluesChapter() {
         field you're working over.
       </WarningBox>
 
-      <WarningBox title="Assuming every matrix is diagonalizable">
+      <WarningBox label="Common mistake" title="Assuming every matrix is diagonalizable">
         <p>
           Defective matrices exist, even with all-real entries. Whenever your
           analysis depends on <M>{String.raw`A = PDP^{-1}`}</M> you need to
@@ -445,7 +445,7 @@ export default function EigenvaluesChapter() {
         </p>
       </WarningBox>
 
-      <WarningBox title="Confusing eigen-decomposition with SVD">
+      <WarningBox label="Common mistake" title="Confusing eigen-decomposition with SVD">
         Eigen-decomposition needs A square and (usually) diagonalizable; the
         eigenvectors don't have to be orthogonal. SVD works for{" "}
         <em>any</em> rectangular matrix and gives orthonormal vectors on
@@ -458,7 +458,7 @@ export default function EigenvaluesChapter() {
         Quick recap
       </SectionHeading>
 
-      <RecapBox>
+      <RecapBox label="Recap">
         <ul className="ml-5 list-disc">
           <li>
             <strong>Eigenvector = direction A doesn't tilt</strong>;{" "}
@@ -498,7 +498,7 @@ export default function EigenvaluesChapter() {
         Quiz
       </SectionHeading>
 
-      <Quiz
+      <Quiz lang="en"
         questions={[
           {
             id: "q1",
@@ -600,7 +600,7 @@ export default function EigenvaluesChapter() {
         ]}
       />
 
-      <KeyTakeaways
+      <KeyTakeaways title="You should now actually understand…"
         items={[
           <>
             <strong>The mental picture:</strong> eigenvectors are the

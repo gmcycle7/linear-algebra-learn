@@ -46,7 +46,7 @@ export default function LinearTransformationsChapter() {
         happens when you do two actions in a row.
       </p>
 
-      <WhyBox>
+      <WhyBox label="Why this matters">
         Almost every concept in the rest of the course — rank, kernel, image,
         eigenvectors, similarity, diagonalization, SVD — is a property of a{" "}
         <em>linear map</em> first and a property of a matrix only after you
@@ -78,7 +78,7 @@ export default function LinearTransformationsChapter() {
         <em>not</em> linear.
       </p>
 
-      <IntuitionBox title="The grid metaphor">
+      <IntuitionBox label="Intuition" title="The grid metaphor">
         <p>
           A 2D linear map is completely captured by a single picture:{" "}
           <em>where the unit grid lands</em>. Once you know where the two
@@ -94,7 +94,7 @@ export default function LinearTransformationsChapter() {
         Formal definition
       </SectionHeading>
 
-      <DefinitionBox title="Linear map">
+      <DefinitionBox label="Definition" title="Linear map">
         Let <M>V</M> and <M>W</M> be vector spaces over{" "}
         <M>{String.raw`\mathbb{R}`}</M> (or any field). A function{" "}
         <M>{String.raw`T : V \to W`}</M> is a <strong>linear map</strong> (or
@@ -125,7 +125,7 @@ export default function LinearTransformationsChapter() {
         </li>
       </ul>
 
-      <ExampleBox title="Linear or not?">
+      <ExampleBox label="Example" title="Linear or not?">
         <ul className="ml-5 list-disc">
           <li>
             <M>{String.raw`T(x,y) = (3x - y,\ 2y)`}</M> &nbsp; <strong>Linear.</strong>
@@ -171,14 +171,14 @@ export default function LinearTransformationsChapter() {
 
       <MB>{String.raw`A \;=\; \begin{bmatrix} \,| & | & & |\, \\ T(\mathbf{v}_1) & T(\mathbf{v}_2) & \cdots & T(\mathbf{v}_n) \\ \,| & | & & |\, \end{bmatrix}.`}</MB>
 
-      <DefinitionBox title="Matrix of a linear map">
+      <DefinitionBox label="Definition" title="Matrix of a linear map">
         With those bases fixed, the matrix <M>A</M> above is called the{" "}
         <strong>matrix of <M>T</M></strong>. Its <em>j</em>-th column is the
         coordinate vector of <M>{String.raw`T(\mathbf{v}_j)`}</M> in the basis
         of <M>W</M>.
       </DefinitionBox>
 
-      <IntuitionBox title="The mantra">
+      <IntuitionBox label="Intuition" title="The mantra">
         <p className="text-lg font-semibold">
           The columns of a matrix are where the basis vectors land.
         </p>
@@ -190,7 +190,7 @@ export default function LinearTransformationsChapter() {
         </p>
       </IntuitionBox>
 
-      <ExampleBox title="Reading off the matrix">
+      <ExampleBox label="Example" title="Reading off the matrix">
         Let <M>{String.raw`T : \mathbb{R}^2 \to \mathbb{R}^2`}</M> rotate by
         90° counter-clockwise.
         <ul className="ml-5 list-disc">
@@ -261,14 +261,14 @@ export default function LinearTransformationsChapter() {
         matrix is the product <M>BA</M>.
       </p>
 
-      <TheoremBox title="Matrix product = composition">
+      <TheoremBox label="Theorem" title="Matrix product = composition">
         For linear maps <M>S, T</M>:
         <MB>{String.raw`[\,S \circ T\,] \;=\; [S]\,[T]`}</MB>
         where <M>[\cdot]</M> denotes the matrix in fixed bases. The order is
         the same as function composition: do <M>T</M> first, then <M>S</M>.
       </TheoremBox>
 
-      <ProofBox>
+      <ProofBox label="Proof">
         <p>
           The <em>j</em>-th column of <M>[S \circ T]</M> is the image of
           <M>{String.raw`\,\mathbf{v}_j`}</M> under <M>S \circ T</M>. We have
@@ -278,7 +278,7 @@ export default function LinearTransformationsChapter() {
         </p>
       </ProofBox>
 
-      <IntuitionBox>
+      <IntuitionBox label="Intuition">
         Matrix multiplication looks weird only if you've forgotten what the
         matrices stand for. Once you've internalized "matrix = action,"{" "}
         <M>BA</M> means "do A then do B" — and the awkward "row-times-column"
@@ -291,7 +291,7 @@ export default function LinearTransformationsChapter() {
         Kernel and image
       </SectionHeading>
 
-      <DefinitionBox title="Kernel and image">
+      <DefinitionBox label="Definition" title="Kernel and image">
         Let <M>T : V \to W</M> be linear.
         <ul className="ml-5 list-disc">
           <li>
@@ -306,7 +306,7 @@ export default function LinearTransformationsChapter() {
         Both are subspaces — of <M>V</M> and <M>W</M> respectively.
       </DefinitionBox>
 
-      <IntuitionBox>
+      <IntuitionBox label="Intuition">
         <p>
           The <strong>kernel</strong> answers "what gets squashed to zero?".
           The <strong>image</strong> answers "what's actually reachable?". A
@@ -316,7 +316,7 @@ export default function LinearTransformationsChapter() {
         </p>
       </IntuitionBox>
 
-      <TheoremBox title="Rank-nullity theorem">
+      <TheoremBox label="Theorem" title="Rank-nullity theorem">
         For a linear map <M>T : V \to W</M> with{" "}
         <M>{String.raw`\dim V < \infty`}</M>:
         <MB>{String.raw`\dim(\ker T) + \dim(\operatorname{im} T) = \dim V.`}</MB>
@@ -334,7 +334,7 @@ export default function LinearTransformationsChapter() {
         A linear map is determined by what it does to a basis
       </SectionHeading>
 
-      <TheoremBox>
+      <TheoremBox label="Theorem">
         Given a basis{" "}
         <M>{String.raw`\{\mathbf{v}_1, \dots, \mathbf{v}_n\}`}</M> of <M>V</M>{" "}
         and any choice of vectors{" "}
@@ -344,7 +344,7 @@ export default function LinearTransformationsChapter() {
         <M>{String.raw`T(\mathbf{v}_i) = \mathbf{w}_i`}</M> for every <M>i</M>.
       </TheoremBox>
 
-      <ProofBox title="Why">
+      <ProofBox label="Proof" title="Why">
         <p>
           <strong>Existence.</strong> Define{" "}
           <M>{String.raw`T(c_1\mathbf{v}_1 + \cdots + c_n\mathbf{v}_n) := c_1\mathbf{w}_1 + \cdots + c_n\mathbf{w}_n`}</M>.
@@ -403,21 +403,21 @@ export default function LinearTransformationsChapter() {
         Common mistakes
       </SectionHeading>
 
-      <WarningBox title="Treating affine maps as linear">
+      <WarningBox label="Common mistake" title="Treating affine maps as linear">
         Translation by a non-zero vector,{" "}
         <M>{String.raw`T(\mathbf{x}) = \mathbf{x} + \mathbf{b}`}</M>, is not
         linear: it sends <M>{String.raw`\mathbf{0}`}</M> to <M>{String.raw`\mathbf{b}`}</M>. Linear maps
         always fix the origin.
       </WarningBox>
 
-      <WarningBox title="Forgetting that 'matrix' means 'matrix in a basis'">
+      <WarningBox label="Common mistake" title="Forgetting that 'matrix' means 'matrix in a basis'">
         Two completely different-looking matrices can describe the <em>same</em>{" "}
         linear map in different bases (this is similarity:{" "}
         <M>{String.raw`B = P^{-1}AP`}</M>). Don't confuse "the map" with "this particular
         grid of numbers."
       </WarningBox>
 
-      <WarningBox title="Reading the columns as inputs">
+      <WarningBox label="Common mistake" title="Reading the columns as inputs">
         Columns of the matrix are <strong>outputs</strong> — they're images of
         basis vectors under the map. If you accidentally read them as inputs,
         every geometric intuition reverses.
@@ -428,7 +428,7 @@ export default function LinearTransformationsChapter() {
         Quick recap
       </SectionHeading>
 
-      <RecapBox>
+      <RecapBox label="Recap">
         <ul className="ml-5 list-disc">
           <li>
             A <strong>linear map</strong> respects linear combinations:{" "}
@@ -460,7 +460,7 @@ export default function LinearTransformationsChapter() {
         Quiz
       </SectionHeading>
 
-      <Quiz
+      <Quiz lang="en"
         questions={[
           {
             id: "q1",
@@ -574,7 +574,7 @@ export default function LinearTransformationsChapter() {
         ]}
       />
 
-      <KeyTakeaways
+      <KeyTakeaways title="You should now actually understand…"
         items={[
           <>
             <strong>The mantra:</strong> the columns of a matrix are where the

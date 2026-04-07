@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Lang, format, strings } from "@/lib/i18n";
 
 type TocItem = { id: string; label: string };
 
 type ChapterShellProps = {
+  lang: Lang;
   number: string;        // e.g. "01"
   title: string;
   subtitle?: string;
@@ -14,6 +16,7 @@ type ChapterShellProps = {
 };
 
 export function ChapterShell({
+  lang,
   number,
   title,
   subtitle,
@@ -22,37 +25,36 @@ export function ChapterShell({
   nextChapter,
   children,
 }: ChapterShellProps) {
+  const t = strings[lang];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <div className="grid gap-12 lg:grid-cols-[1fr_220px]">
-        <article className="min-w-0">
-          <header className="mb-10 border-b border-border pb-8">
-            <p className="mb-2 font-mono text-sm tracking-wider text-accent">
-              CHAPTER {number}
+    <div className="mx-auto max-w-5xl px-5 py-12">
+      <div className="grid gap-12 lg:grid-cols-[1fr_200px]">
+        <article className="min-w-0 max-w-[68ch]">
+          <header className="mb-8 border-b border-border pb-6">
+            <p className="mb-2 text-[0.8rem] font-medium tracking-wider text-fg-muted">
+              {format(t.chapter.kicker, { n: number })}
             </p>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-fg sm:text-5xl">
+            <h1 className="text-[2rem] font-bold leading-tight tracking-tight text-fg sm:text-[2.4rem]">
               {title}
             </h1>
             {subtitle ? (
-              <p className="mt-4 max-w-prose text-lg text-fg-muted">{subtitle}</p>
+              <p className="mt-3 text-[1.05rem] leading-relaxed text-fg-muted">
+                {subtitle}
+              </p>
             ) : null}
           </header>
 
-          <div className="prose-content text-[1.05rem] leading-relaxed text-fg [&_p]:my-4 [&_ul]:my-4 [&_ol]:my-4 [&_li]:my-1">
-            {children}
-          </div>
+          {children}
 
           {(prevChapter || nextChapter) && (
-            <nav className="mt-20 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
+            <nav className="mt-20 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
               {prevChapter ? (
                 <Link
-                  href={`/chapters/${prevChapter.slug}`}
-                  className="group rounded-xl border border-border bg-bg-elev p-4 hover:border-accent transition-colors"
+                  href={`/${lang}/chapters/${prevChapter.slug}/`}
+                  className="group rounded-md border border-border bg-bg-elev p-4 hover:border-accent"
                 >
-                  <p className="text-xs uppercase tracking-wider text-fg-muted">
-                    ← Previous
-                  </p>
-                  <p className="mt-1 font-semibold text-fg group-hover:text-accent">
+                  <p className="text-xs text-fg-muted">{t.chapter.previous}</p>
+                  <p className="mt-1 text-[0.95rem] font-medium text-fg group-hover:text-accent">
                     {prevChapter.title}
                   </p>
                 </Link>
@@ -61,13 +63,11 @@ export function ChapterShell({
               )}
               {nextChapter ? (
                 <Link
-                  href={`/chapters/${nextChapter.slug}`}
-                  className="group rounded-xl border border-border bg-bg-elev p-4 text-right hover:border-accent transition-colors"
+                  href={`/${lang}/chapters/${nextChapter.slug}/`}
+                  className="group rounded-md border border-border bg-bg-elev p-4 text-right hover:border-accent"
                 >
-                  <p className="text-xs uppercase tracking-wider text-fg-muted">
-                    Next →
-                  </p>
-                  <p className="mt-1 font-semibold text-fg group-hover:text-accent">
+                  <p className="text-xs text-fg-muted">{t.chapter.next}</p>
+                  <p className="mt-1 text-[0.95rem] font-medium text-fg group-hover:text-accent">
                     {nextChapter.title}
                   </p>
                 </Link>
@@ -76,19 +76,18 @@ export function ChapterShell({
           )}
         </article>
 
-        {/* Sticky table of contents */}
         <aside className="hidden lg:block">
           <div className="sticky top-20">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-fg-muted">
-              On this page
+            <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-wider text-fg-muted">
+              {t.chapter.onThisPage}
             </p>
-            <ul className="space-y-1 text-sm">
+            <ul className="space-y-1 text-[0.85rem]">
               {toc.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
                     className={cn(
-                      "block border-l-2 border-border py-1 pl-3 text-fg-muted transition-colors",
+                      "block border-l border-border py-1 pl-3 text-fg-muted",
                       "hover:border-accent hover:text-fg",
                     )}
                   >
