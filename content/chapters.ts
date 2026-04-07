@@ -6,6 +6,8 @@
  * an entry here and a corresponding TSX module under content/chapters/.
  */
 
+import type { Lang } from "@/lib/i18n";
+
 export type Bilingual<T> = { zh: T; en: T };
 
 export type ChapterMeta = {
@@ -16,8 +18,21 @@ export type ChapterMeta = {
   prereqs: string[];
   goals: Bilingual<string[]>;
   phase: 1 | 2 | 3;
+  /** Has any content yet (at least one language) */
   available: boolean;
+  /** Which languages have a real translation. Defaults to both. */
+  availableLangs?: Lang[];
 };
+
+/** Returns whether a chapter has a real translation in the given language. */
+export function isChapterTranslated(
+  meta: ChapterMeta,
+  lang: Lang,
+): boolean {
+  if (!meta.available) return false;
+  const langs = meta.availableLangs ?? ["zh", "en"];
+  return langs.includes(lang);
+}
 
 export const chapters: ChapterMeta[] = [
   // ==================== PHASE 1 ==================== //
@@ -51,6 +66,7 @@ export const chapters: ChapterMeta[] = [
     },
     phase: 1,
     available: true,
+    availableLangs: ["zh", "en"],
   },
   {
     slug: "linear-transformations",
@@ -82,6 +98,7 @@ export const chapters: ChapterMeta[] = [
     },
     phase: 1,
     available: true,
+    availableLangs: ["zh", "en"],
   },
   {
     slug: "determinants",
@@ -113,6 +130,7 @@ export const chapters: ChapterMeta[] = [
     },
     phase: 1,
     available: true,
+    availableLangs: ["zh", "en"],
   },
   {
     slug: "eigenvalues",
@@ -144,9 +162,10 @@ export const chapters: ChapterMeta[] = [
     },
     phase: 1,
     available: true,
+    availableLangs: ["zh", "en"],
   },
 
-  // ==================== PHASE 2 (placeholders) ==================== //
+  // ==================== PHASE 2 ==================== //
   {
     slug: "linear-systems",
     number: "05",
@@ -155,13 +174,23 @@ export const chapters: ChapterMeta[] = [
       en: "Linear Systems & Gaussian Elimination",
     },
     subtitle: {
-      zh: "解 Ax = b 其實是把 b 投影到 A 的 column space。",
+      zh: "解 Ax = b 其實是把 b 投影到 A 的 column space — 從幾何看,就是找一組超平面的共同點。",
       en: "Solving Ax = b is really projecting b onto the column space of A.",
     },
-    prereqs: ["vectors-and-spaces"],
-    goals: { zh: [], en: [] },
+    prereqs: ["vectors-and-spaces", "linear-transformations"],
+    goals: {
+      zh: [
+        "讀出三種列運算為什麼保留解集",
+        "在 REF 與 RREF 之間切換,並知道 RREF 為什麼是唯一的",
+        "從 rank(A) 與 rank([A|b]) 直接判定無解 / 唯一解 / 無窮多解",
+        "區分 pivot variables 與 free variables,並寫出參數化解",
+        "從幾何上看出 ℝ³ 中三平面相交的所有可能",
+      ],
+      en: [],
+    },
     phase: 2,
-    available: false,
+    available: true,
+    availableLangs: ["zh"],
   },
   {
     slug: "vector-spaces-abstract",

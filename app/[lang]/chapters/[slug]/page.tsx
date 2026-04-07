@@ -1,11 +1,17 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
-import { chapters, getChapter, getNeighbors } from "@/content/chapters";
+import {
+  chapters,
+  getChapter,
+  getNeighbors,
+  isChapterTranslated,
+} from "@/content/chapters";
 import { chapterRegistry } from "@/content/registry";
 import { ChapterShell } from "@/components/chapter/chapter-shell";
 import { PrereqBar } from "@/components/chapter/prereq-bar";
-import { isLang, LANGS } from "@/lib/i18n";
+import { TranslationPending } from "@/components/chapter/translation-pending";
+import { isLang, Lang, LANGS } from "@/lib/i18n";
 
 type Params = { lang: string; slug: string };
 
@@ -41,7 +47,12 @@ export default function ChapterPage({ params }: { params: Params }) {
     notFound();
   }
 
-  const { Component, toc } = moduleSet[lang];
+  const translated = isChapterTranslated(chapter, lang);
+  // Use the available language's TOC so the sidebar still has structure.
+  const fallbackLang: Lang = (chapter.availableLangs ?? ["zh", "en"])[0];
+  const tocSource = translated ? moduleSet[lang] : moduleSet[fallbackLang];
+  const Component = translated ? moduleSet[lang].Component : null;
+
   const { prev, next } = getNeighbors(params.slug);
 
   const prereqMeta = chapter.prereqs
@@ -55,7 +66,7 @@ export default function ChapterPage({ params }: { params: Params }) {
       number={chapter.number}
       title={chapter.title[lang]}
       subtitle={chapter.subtitle[lang]}
-      toc={toc}
+      toc={translated ? tocSource.toc : []}
       prevChapter={
         prev ? { slug: prev.slug, title: prev.title[lang] } : undefined
       }
@@ -64,9 +75,17 @@ export default function ChapterPage({ params }: { params: Params }) {
       }
     >
       <PrereqBar items={prereqMeta} lang={lang} />
-      <div className="prose-content">
-        <Component />
-      </div>
+      {translated && Component ? (
+        <div className="prose-content">
+          <Component />
+        </div>
+      ) : (
+        <TranslationPending
+          lang={lang}
+          slug={params.slug}
+          availableLangs={chapter.availableLangs ?? ["zh", "en"]}
+        />
+      )}
     </ChapterShell>
   );
 }

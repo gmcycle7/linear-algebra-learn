@@ -12,6 +12,12 @@ import DeterminantsZh, { toc as detTocZh } from "./chapters/determinants.zh";
 import DeterminantsEn, { toc as detTocEn } from "./chapters/determinants.en";
 import EigenvaluesZh, { toc as eigTocZh } from "./chapters/eigenvalues.zh";
 import EigenvaluesEn, { toc as eigTocEn } from "./chapters/eigenvalues.en";
+import LinearSystemsZh, {
+  toc as linSysTocZh,
+} from "./chapters/linear-systems.zh";
+import LinearSystemsEn, {
+  toc as linSysTocEn,
+} from "./chapters/linear-systems.en";
 
 import type { Lang } from "@/lib/i18n";
 
@@ -47,5 +53,9 @@ export const chapterRegistry: Record<string, LocalizedChapter> = {
   eigenvalues: {
     zh: { Component: EigenvaluesZh, toc: eigTocZh },
     en: { Component: EigenvaluesEn, toc: eigTocEn },
+  },
+  "linear-systems": {
+    zh: { Component: LinearSystemsZh, toc: linSysTocZh },
+    en: { Component: LinearSystemsEn, toc: linSysTocEn },
   },
 };

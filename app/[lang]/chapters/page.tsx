@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { chapters } from "@/content/chapters";
+import { chapters, isChapterTranslated } from "@/content/chapters";
 import { isLang, LANGS, strings, format } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -47,12 +47,22 @@ export default function CourseMapPage({
             </header>
             <ol className="space-y-3">
               {items.map((chapter) => {
+                const translated = isChapterTranslated(chapter, lang);
                 const cardClass = cn(
                   "block rounded-md border p-5 transition-colors",
                   chapter.available
                     ? "border-border bg-bg-elev hover:border-accent"
                     : "cursor-not-allowed border-dashed border-border bg-bg-soft opacity-60",
                 );
+                let badgeText: string = t.planned;
+                let badgeColor = "text-fg-muted";
+                if (chapter.available && translated) {
+                  badgeText = t.available;
+                  badgeColor = "text-accent";
+                } else if (chapter.available && !translated) {
+                  badgeText = t.translatingNotice;
+                  badgeColor = "text-warn";
+                }
                 const inner = (
                   <>
                     <div className="flex items-baseline justify-between gap-4">
@@ -70,10 +80,10 @@ export default function CourseMapPage({
                       <span
                         className={cn(
                           "shrink-0 text-[0.72rem] font-medium",
-                          chapter.available ? "text-accent" : "text-fg-muted",
+                          badgeColor,
                         )}
                       >
-                        {chapter.available ? t.available : t.planned}
+                        {badgeText}
                       </span>
                     </div>
                     {chapter.goals[lang].length > 0 && (

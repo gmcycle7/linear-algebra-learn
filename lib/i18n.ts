@@ -80,7 +80,13 @@ export const strings = {
       goalsTitle: "學習目標",
       available: "可閱讀",
       planned: "計畫中",
+      translatingNotice: "翻譯中",
       chapterLabel: "第 {n} 章",
+    },
+    translationPending: {
+      heading: "這一章還沒翻譯成英文",
+      body: "這個章節目前只有中文版。英文翻譯之後會補上。",
+      cta: "前往中文版",
     },
     chapter: {
       kicker: "第 {n} 章",
@@ -206,7 +212,13 @@ export const strings = {
       goalsTitle: "Learning goals",
       available: "Available",
       planned: "Planned",
+      translatingNotice: "Translating",
       chapterLabel: "Chapter {n}",
+    },
+    translationPending: {
+      heading: "This chapter isn't translated to English yet",
+      body: "This chapter is only available in Chinese for now. The English translation will follow.",
+      cta: "Read in Chinese",
     },
     chapter: {
       kicker: "Chapter {n}",
